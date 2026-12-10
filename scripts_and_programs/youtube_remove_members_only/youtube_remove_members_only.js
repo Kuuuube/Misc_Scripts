@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube Remove Members Only
 // @namespace    https://github.com/Kuuuube/Misc_Scripts/tree/main/scripts_and_programs/youtube_remove_members_only
-// @version      0.2
+// @version      0.3
 // @description  Removes members only videos from channel video lists.
 // @author       Kuuube
 // @match        *://www.youtube.com/*
@@ -16,6 +16,13 @@ function remove_members_only() {
             if (badge_shape_text.textContent.match(/(Members first|Members only)/g)) {
                 video_containers[i].remove();
             }
+        }
+    }
+
+    let homepage_sections = document.querySelectorAll("ytd-rich-section-renderer");
+    for (const section of homepage_sections) {
+        if (section.textContent.match(/Get more from memberships/g)) {
+            section.remove();
         }
     }
 }
